@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zopping · New supplier invoice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F9FAFB}
+a{color:#3F7D20}a:hover{color:#2D5C16}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lbl{font-size:13px;font-weight:500;color:#374151}
+.inp{height:40px;min-width:0;text-overflow:ellipsis;box-sizing:border-box;border:1px solid #D1D5DB;border-radius:6px;background:#fff;padding:0 12px;font:inherit;font-size:14px;color:#111827;width:100%}
+.t{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px}
+.t th{background:#F9FAFB;color:#6B7280;font-weight:600;font-size:11px;text-align:left;padding:10px 5px;border-bottom:1px solid #E5E7EB;white-space:nowrap}
+.t td{padding:8px 5px;border-bottom:1px solid #E5E7EB;color:#111827;white-space:nowrap}
+.t td.pn{white-space:normal}
+.t tfoot td{background:#F9FAFB;font-weight:600;border-bottom:0}
+.cell{min-width:0;height:32px;box-sizing:border-box;border:1px solid #D1D5DB;border-radius:4px;background:#fff;padding:0 6px;font:inherit;font-size:13px;width:100%;text-align:right}
+.sel{min-width:0;height:32px;box-sizing:border-box;border:1px solid #D1D5DB;border-radius:4px;background:#fff;padding:0 8px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sumrow{display:flex;justify-content:space-between;font-size:14px;color:#374151;padding:6px 0}
+nav a:not([aria-current]){filter:blur(2px);opacity:.55;pointer-events:none}
+.disc{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,0.8fr) minmax(0,1fr) minmax(0,1fr) 36px;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl"><div style="font-family: Inter, system-ui, sans-serif; color: #111827; display: flex; flex-wrap: wrap; min-height: 2800px">
+<nav aria-label="Admin menu" style="flex: 0 0 210px; background: #1B1E18; color: #E5E7E1; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 26px; font-weight: 700; color: #fff; padding: 0 8px 20px; border-bottom: 1px solid #2E3329; margin-bottom: 12px"><span style="color: #7CC242">Z</span>opping</div>
+<a href="#" style="color: #E5E7E1; text-decoration: none; padding: 10px 12px; font-size: 15px">Dashboard</a>
+<a href="#" style="color: #E5E7E1; text-decoration: none; padding: 10px 12px; font-size: 15px">Orders</a>
+<a href="#" style="color: #E5E7E1; text-decoration: none; padding: 10px 12px; font-size: 15px">Catalogue</a>
+<a href="#" style="color: #E5E7E1; text-decoration: none; padding: 10px 12px; font-size: 15px">Purchasing</a>
+<a href="#" style="color: #A8B0A3; text-decoration: none; padding: 8px 12px 8px 28px; font-size: 14px">Suppliers</a>
+<a href="#" style="color: #A8B0A3; text-decoration: none; padding: 8px 12px 8px 28px; font-size: 14px">Purchase orders</a>
+<a href="#" style="color: #A8B0A3; text-decoration: none; padding: 8px 12px 8px 28px; font-size: 14px">Expected shipments</a>
+<a href="#" style="color: #A8B0A3; text-decoration: none; padding: 8px 12px 8px 28px; font-size: 14px">Goods receipts</a>
+<a href="#" aria-current="page" style="color: #fff; background: #4A7C2A; border-radius: 6px; text-decoration: none; padding: 8px 12px 8px 28px; font-size: 14px; font-weight: 600">Supplier invoices</a>
+<a href="#" style="color: #E5E7E1; text-decoration: none; padding: 10px 12px; font-size: 15px">Inventory</a>
+<a href="#" style="color: #E5E7E1; text-decoration: none; padding: 10px 12px; font-size: 15px">Insights</a>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; padding: 28px 28px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="#" style="font-size: 14px; font-weight: 500; text-decoration: none">← Supplier invoices</a>
+<div style="display: flex; align-items: center; gap: 12px"><h1 style="margin: 0; font-size: 30px; font-weight: 500; letter-spacing: -0.01em">New supplier invoice</h1><span style="background: #F3F4F6; color: #374151; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 9999px">Not checked</span></div>
+<p style="margin: 0; font-size: 14px; color: #6B7280">Type the supplier bill as printed.</p>
+</div>
+<div style="border: 1px solid #D1D5DB; background: #fff; border-radius: 6px; padding: 10px 14px; font-size: 14px; font-weight: 500">(Sayapiazza) Shrejee Foods ▾</div>
+</div>
+
+<section aria-label="Bill details" style="background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Bill details</h2><div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 14px; font-weight: 500; color: #374151">Against purchase order</span><button aria-pressed="{{poOn}}" aria-label="Against purchase order" onClick="{{togglePo}}" style="width: 40px; height: 22px; flex: none; border-radius: 9999px; background: {{poBg}}; border: 0; padding: 0; position: relative; cursor: pointer"><span style="position: absolute; left: {{poKnob}}; top: 3px; width: 16px; height: 16px; border-radius: 9999px; background: #fff"></span></button><span style="font-size: 14px; color: #6B7280; white-space: nowrap">{{poLabel}}</span></div></div>
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 16px; align-items: end">
+<div class="fld"><label class="lbl" for="sup">Supplier *</label><input id="sup" class="inp" value="DHRUV MEDICOS PRIVATE LTD" title="DHRUV MEDICOS PRIVATE LTD"></div>
+<div class="fld"><label class="lbl" for="bn">Supplier invoice no. *</label><input id="bn" class="inp" value="gsy01786"></div>
+<div class="fld"><label class="lbl" for="bd">Invoice date *</label><input id="bd" class="inp" type="date" value="2026-12-11"></div>
+<div class="fld"><label class="lbl" for="ro">Receiving date</label><input id="ro" class="inp" type="date" value="2026-12-12"></div>
+<div class="fld"><label class="lbl" for="dd">Payment due date</label><input id="dd" class="inp" type="date" value="2027-01-10"></div>
+</div>
+<sc-if value="{{poOn}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px"><div class="fld"><label class="lbl" for="poq">Purchase order *</label><input id="poq" class="inp" placeholder="Search by PO number"></div><div class="fld" style="justify-content: flex-end"><span style="font-size: 13px; color: #6B7280; line-height: 40px">Lines fill in from the PO; you can still change them.</span></div></div></sc-if>
+<sc-if value="{{poOff}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 13px; color: #6B7280">Turn on "Against purchase order" (top right) to pick a PO and fill the lines from it.</p></sc-if>
+</div>
+</section>
+
+<section aria-label="Items" style="background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Items (6)</h2>
+<div style="flex: 1 1 360px; max-width: 520px"><label for="scan" style="position: absolute; left: -9999px">Scan or search item</label><input id="scan" class="inp" placeholder="Scan barcode, or type item name or code, then Enter"></div>
+</div>
+<div style="overflow-x: auto; border: 1px solid #E5E7EB; border-radius: 8px">
+<table class="t">
+<thead><tr>
+<th scope="col" style="width: 3%">#</th>
+<th scope="col" style="width: 23%">Product</th>
+<th scope="col" style="width: 7%">HSN</th>
+<th scope="col" style="width: 5%; text-align: right">Stock</th>
+<th scope="col" style="width: 8%">Price</th>
+<th scope="col" style="width: 6%; text-align: right; background: #F4F9F0; color: #2D5C16">Bill qty</th>
+<th scope="col" style="width: 5%; text-align: right">Free</th>
+<th scope="col" style="width: 8%; text-align: right; background: #F4F9F0; color: #2D5C16">Unit price</th>
+<th scope="col" style="width: 7%; text-align: right">Gross</th>
+<th scope="col" style="width: 6%; text-align: right">Disc.</th>
+<th scope="col" style="width: 7%; text-align: right">GST</th>
+<th scope="col" style="width: 7%; text-align: right; background: #F4F9F0; color: #2D5C16">Margin</th>
+<th scope="col" style="width: 8%; text-align: right">Total</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td class="pn"><div style="font-weight: 500">Clinic All Clear Hair Oil 75ml</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap"><span style="font-size: 12px; color: #6B7280">EF003633</span><span style="display: inline-flex; align-items: center; gap: 5px; background: #E8F2DF; border: 1px solid #9CCB86; border-radius: 4px; padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; color: #2D5C16; letter-spacing: .02em"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2D5C16" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg>{{bar1}}</span></div></td><td>33059011</td><td style="text-align: right">2</td><td><button class="sel" onClick="{{open1}}" aria-label="Choose price" style="border-color: {{bc1}}; background: {{bg1}}; cursor: pointer; font: inherit; font-size: 13px; width: 100%"><span>{{m1}}</span><span aria-hidden="true">▾</span></button><sc-if value="{{n1}}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; color: #B45309; font-weight: 600; margin-top: 4px; white-space: nowrap">New batch</div></sc-if></td><td style="background: #F4F9F0"><input class="cell" value="3" aria-label="Bill qty"></td><td><input class="cell" value="0" aria-label="Free qty"></td><td style="background: #F4F9F0"><input class="cell" value="{{up1}}" onChange="{{onUp1}}" aria-label="Unit price"></td><td style="text-align: right">210.39</td><td><input class="cell" value="0%" aria-label="Discount"></td><td style="text-align: right"><div>10.52</div><div style="font-size: 11px; color: #6B7280">{{tx1}}%</div></td><td style="text-align: right; background: #F4F9F0; color: #B45309; font-weight: 700">9.09%</td><td style="text-align: right; font-weight: 600">220.91</td></tr>
+<tr><td>2</td><td class="pn"><div style="font-weight: 500">Dove Intense Repair Bio Protein 340ml</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap"><span style="font-size: 12px; color: #6B7280">EF003610</span><span style="display: inline-flex; align-items: center; gap: 5px; background: #E8F2DF; border: 1px solid #9CCB86; border-radius: 4px; padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; color: #2D5C16; letter-spacing: .02em"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2D5C16" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg>{{bar2}}</span></div></td><td>33051090</td><td style="text-align: right">1</td><td><button class="sel" onClick="{{open2}}" aria-label="Choose price" style="border-color: {{bc2}}; background: {{bg2}}; cursor: pointer; font: inherit; font-size: 13px; width: 100%"><span>{{m2}}</span><span aria-hidden="true">▾</span></button><sc-if value="{{n2}}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; color: #B45309; font-weight: 600; margin-top: 4px; white-space: nowrap">New batch</div></sc-if></td><td style="background: #F4F9F0"><input class="cell" value="2" aria-label="Bill qty"></td><td><input class="cell" value="0" aria-label="Free qty"></td><td style="background: #F4F9F0"><input class="cell" value="{{up2}}" onChange="{{onUp2}}" aria-label="Unit price"></td><td style="text-align: right">545.62</td><td><input class="cell" value="0%" aria-label="Discount"></td><td style="text-align: right"><div>27.28</div><div style="font-size: 11px; color: #6B7280">{{tx2}}%</div></td><td style="text-align: right; background: #F4F9F0; color: #2D5C16; font-weight: 700">34.15%</td><td style="text-align: right; font-weight: 600">572.90</td></tr>
+<tr><td>3</td><td class="pn"><div style="font-weight: 500">Dove Conditioner Intense Repair 175ml</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap"><span style="font-size: 12px; color: #6B7280">EF042838</span><span style="display: inline-flex; align-items: center; gap: 5px; background: #E8F2DF; border: 1px solid #9CCB86; border-radius: 4px; padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; color: #2D5C16; letter-spacing: .02em"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2D5C16" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg>{{bar3}}</span></div></td><td>330510</td><td style="text-align: right">2</td><td><button class="sel" onClick="{{open3}}" aria-label="Choose price" style="border-color: {{bc3}}; background: {{bg3}}; cursor: pointer; font: inherit; font-size: 13px; width: 100%"><span>{{m3}}</span><span aria-hidden="true">▾</span></button><sc-if value="{{n3}}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; color: #B45309; font-weight: 600; margin-top: 4px; white-space: nowrap">New batch</div></sc-if></td><td style="background: #F4F9F0"><input class="cell" value="3" aria-label="Bill qty"></td><td><input class="cell" value="0" aria-label="Free qty"></td><td style="background: #F4F9F0"><input class="cell" value="{{up3}}" onChange="{{onUp3}}" aria-label="Unit price"></td><td style="text-align: right">563.25</td><td><input class="cell" value="0%" aria-label="Discount"></td><td style="text-align: right"><div>101.39</div><div style="font-size: 11px; color: #6B7280">{{tx3}}%</div></td><td style="text-align: right; background: #F4F9F0; color: #2D5C16; font-weight: 700">29.22%</td><td style="text-align: right; font-weight: 600">664.64</td></tr>
+<tr><td>4</td><td class="pn"><div style="font-weight: 500">Indulekha Bringha Oil 50ml</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap"><span style="font-size: 12px; color: #6B7280">EF023400</span><span style="display: inline-flex; align-items: center; gap: 5px; background: #E8F2DF; border: 1px solid #9CCB86; border-radius: 4px; padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; color: #2D5C16; letter-spacing: .02em"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2D5C16" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg>{{bar4}}</span></div></td><td>3004901</td><td style="text-align: right">1</td><td><button class="sel" onClick="{{open4}}" aria-label="Choose price" style="border-color: {{bc4}}; background: {{bg4}}; cursor: pointer; font: inherit; font-size: 13px; width: 100%"><span>{{m4}}</span><span aria-hidden="true">▾</span></button><sc-if value="{{n4}}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; color: #B45309; font-weight: 600; margin-top: 4px; white-space: nowrap">New batch</div></sc-if></td><td style="background: #F4F9F0"><input class="cell" value="2" aria-label="Bill qty"></td><td><input class="cell" value="0" aria-label="Free qty"></td><td style="background: #F4F9F0"><input class="cell" value="{{up4}}" onChange="{{onUp4}}" aria-label="Unit price"></td><td style="text-align: right">350.48</td><td><input class="cell" value="0%" aria-label="Discount"></td><td style="text-align: right"><div>17.52</div><div style="font-size: 11px; color: #6B7280">{{tx4}}%</div></td><td style="text-align: right; background: #F4F9F0; color: #2D5C16; font-weight: 700">26.98%</td><td style="text-align: right; font-weight: 600">368.00</td></tr>
+<tr><td>5</td><td class="pn"><div style="font-weight: 500">Sunsilk Black Shine Shampoo 180ml</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap"><span style="font-size: 12px; color: #6B7280">EF017504</span><span style="display: inline-flex; align-items: center; gap: 5px; background: #E8F2DF; border: 1px solid #9CCB86; border-radius: 4px; padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; color: #2D5C16; letter-spacing: .02em"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2D5C16" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg>{{bar5}}</span></div></td><td>3305109</td><td style="text-align: right">2</td><td><button class="sel" onClick="{{open5}}" aria-label="Choose price" style="border-color: {{bc5}}; background: {{bg5}}; cursor: pointer; font: inherit; font-size: 13px; width: 100%"><span>{{m5}}</span><span aria-hidden="true">▾</span></button><sc-if value="{{n5}}" hint-placeholder-val="{{ true }}"><div style="font-size: 11px; color: #B45309; font-weight: 600; margin-top: 4px; white-space: nowrap">New batch</div></sc-if></td><td style="background: #F4F9F0"><input class="cell" value="3" aria-label="Bill qty"></td><td><input class="cell" value="0" aria-label="Free qty"></td><td style="background: #F4F9F0"><input class="cell" value="{{up5}}" onChange="{{onUp5}}" aria-label="Unit price"></td><td style="text-align: right">397.92</td><td><input class="cell" value="2%" aria-label="Discount"></td><td style="text-align: right"><div>19.50</div><div style="font-size: 11px; color: #6B7280">{{tx5}}%</div></td><td style="text-align: right; background: #F4F9F0; color: #2D5C16; font-weight: 700">24.17%</td><td style="text-align: right; font-weight: 600">409.46</td></tr>
+<tr><td>6</td><td class="pn"><div style="font-weight: 500">Tresemme Sham Keratin Smooth 580ml</div><div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap"><span style="font-size: 12px; color: #6B7280">EF007794</span><span style="display: inline-flex; align-items: center; gap: 5px; background: #E8F2DF; border: 1px solid #9CCB86; border-radius: 4px; padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 700; color: #2D5C16; letter-spacing: .02em"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2D5C16" stroke-width="2" stroke-linecap="round"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg>{{bar6}}</span></div></td><td>33051090</td><td style="text-align: right">1</td><td><button class="sel" onClick="{{open6}}" aria-label="Choose price" style="border-color: {{bc6}}; background: {{bg6}}; cursor: pointer; font: inherit; font-size: 13px; width: 100%"><span>{{m6}}</span><span aria-hidden="true">▾</span></button><sc-if value="{{n6}}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; color: #B45309; font-weight: 600; margin-top: 4px; white-space: nowrap">New batch</div></sc-if></td><td style="background: #F4F9F0"><input class="cell" value="3" aria-label="Bill qty"></td><td><input class="cell" value="1" aria-label="Free qty"></td><td style="background: #F4F9F0"><input class="cell" value="{{up6}}" onChange="{{onUp6}}" aria-label="Unit price"></td><td style="text-align: right">1,471.95</td><td><input class="cell" value="0%" aria-label="Discount"></td><td style="text-align: right"><div>73.60</div><div style="font-size: 11px; color: #6B7280">{{tx6}}%</div></td><td style="text-align: right; background: #F4F9F0; color: #2D5C16; font-weight: 700">46.67%</td><td style="text-align: right; font-weight: 600">1,545.55</td></tr>
+</tbody>
+<tfoot><tr><td><br></td><td>Total</td><td><br></td><td><br></td><td><br></td><td style="text-align: right">16</td><td style="text-align: right">1</td><td><br></td><td style="text-align: right">3,539.61</td><td style="text-align: right">7.96</td><td style="text-align: right">249.81</td><td><br></td><td style="text-align: right">3,781.46</td></tr></tfoot>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: #6B7280; line-height: 20px">Each product shows its item code and, in green, the barcode scanned. Click a price to pick an existing batch or add a new batch (price, unit price, tax, barcode, expiry, batch number). Margin = (Price − total per unit) ÷ Price; below 10% shows in amber. Tab moves to the next cell; Enter adds a row.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="Bill adjustments" style="flex: 1 1 480px; background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Bill adjustments</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span class="lbl">Additional discounts</span><div style="display: flex; gap: 8px; align-items: center"><span style="font-size: 13px; color: #6B7280">Apply</span><button aria-pressed="{{beforeOn}}" onClick="{{setBefore}}" style="padding: 6px 12px; border: 1px solid {{beforeBorder}}; background: {{beforeBg}}; color: {{beforeColor}}; border-radius: 6px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Before GST</button><button aria-pressed="{{afterOn}}" onClick="{{setAfter}}" style="padding: 6px 12px; border: 1px solid {{afterBorder}}; background: {{afterBg}}; color: {{afterColor}}; border-radius: 6px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">After GST</button></div></div>
+<div class="disc" style="font-size: 12px; color: #6B7280; font-weight: 600"><span>Discount</span><span>Type</span><span style="text-align: right">Value</span><span style="text-align: right">Amount</span><span><br></span></div>
+<sc-for list="{{discs}}" as="d" hint-placeholder-count="3">
+<div class="disc"><select class="inp" aria-label="Discount name" value="{{d.name}}" onChange="{{d.onName}}" style="cursor: pointer"><option value="Offline display discount">Offline display discount</option><option value="Online banner promotion discount">Online banner promotion discount</option><option value="Cash discount">Cash discount</option><option value="Trade discount">Trade discount</option><option value="Scheme discount">Scheme discount</option></select><select class="inp" aria-label="Discount type" value="{{d.type}}" onChange="{{d.onType}}" style="cursor: pointer; padding: 0 8px"><option value="%">%</option><option value="₹">₹</option></select><input class="inp" type="number" step="0.01" aria-label="Discount value" value="{{d.value}}" onChange="{{d.onValue}}" style="text-align: right"><span style="text-align: right; font-size: 14px">− {{d.amt}}</span><button onClick="{{d.remove}}" aria-label="Remove discount" style="width: 36px; height: 36px; border: 0; background: none; color: #6B7280; font-size: 18px; cursor: pointer">×</button></div>
+</sc-for>
+<button onClick="{{addDisc}}" style="align-self: flex-start; border: 0; background: none; padding: 4px 0 0; color: #3F7D20; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">+ Add discount</button>
+<span style="font-size: 12px; color: #6B7280">Discount names come from a list set up in Settings. Each discount applies one after the other.</span>
+</div>
+<div style="height: 1px; background: #E5E7EB"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div class="fld"><label class="lbl" for="sun">Sundries (freight, packing)</label><input id="sun" class="inp" type="number" step="0.01" value="{{vSun}}" onChange="{{onSun}}" style="text-align: right"></div>
+<div class="fld"><label class="lbl" for="tcs">TCS</label><input id="tcs" class="inp" type="number" step="0.01" value="{{vTcs}}" onChange="{{onTcs}}" style="text-align: right"></div>
+<div class="fld"><label class="lbl" for="tds">TDS</label><input id="tds" class="inp" type="number" step="0.01" value="{{vTds}}" onChange="{{onTds}}" style="text-align: right"></div>
+<div class="fld"><span class="lbl">Round off</span><div style="display: flex; align-items: center; gap: 10px; height: 40px"><button aria-pressed="{{roOn}}" aria-label="Round off" onClick="{{toggleRo}}" style="width: 40px; height: 22px; border-radius: 9999px; background: {{roBg}}; border: 0; padding: 0; position: relative; cursor: pointer"><span style="position: absolute; left: {{roKnob}}; top: 3px; width: 16px; height: 16px; border-radius: 9999px; background: #fff"></span></button><span style="font-size: 14px; color: #374151">{{roLabel}}</span></div></div>
+</div>
+<div class="fld"><label class="lbl" for="notes">Notes</label><input id="notes" class="inp" placeholder="Anything worth noting about this invoice"></div>
+</section>
+
+<section aria-label="Bill summary" style="flex: 1 1 380px; max-width: 520px; background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 600">Summary</h2>
+<div class="sumrow"><span>Total qty</span><span>16 + 1 free</span></div>
+<div class="sumrow"><span>Gross</span><span>3,539.61</span></div>
+<div class="sumrow"><span>Line discount</span><span>− 7.96</span></div>
+<div class="sumrow"><span>Additional discounts ({{nDisc}})</span><span>− {{discTotal}}</span></div>
+<div class="sumrow" style="font-weight: 600; color: #111827"><span>Taxable</span><span>{{taxable}}</span></div>
+<div class="sumrow"><span>CGST</span><span>{{cgst}}</span></div>
+<div class="sumrow"><span>SGST</span><span>{{sgst}}</span></div>
+<div class="sumrow"><span>IGST</span><span>0.00</span></div>
+<div class="sumrow"><span>Sundries</span><span>{{sun}}</span></div>
+<div class="sumrow"><span>TCS</span><span>{{tcs}}</span></div>
+<div class="sumrow" style="border-top: 1px solid #E5E7EB; margin-top: 6px; padding-top: 12px"><span>Total value</span><span>{{totalValue}}</span></div>
+<div class="sumrow"><span>Round off</span><span>{{roAmt}}</span></div>
+<div class="sumrow" style="font-weight: 600; color: #111827; font-size: 16px"><span>Invoice total</span><span>₹ {{invTotal}}</span></div>
+<div class="sumrow"><span>TDS</span><span>− {{tds}}</span></div>
+<div class="sumrow" style="font-weight: 700; color: #111827; font-size: 18px; border-top: 1px solid #E5E7EB; margin-top: 6px; padding-top: 14px"><span>Net payable</span><span>₹ {{total}}</span></div>
+</section>
+</div>
+
+<section aria-label="Payment details" style="background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Payment details</h2><span style="background: #FFFBEB; color: #B45309; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 9999px">Partly paid</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 140px; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #6B7280">Net payable</span><span style="font-size: 20px; font-weight: 600">₹ {{total}}</span></div>
+<div style="flex: 1 1 140px; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #6B7280">Settled</span><span style="font-size: 20px; font-weight: 600; color: #2D5C16">₹ 1,500.00</span></div>
+<div style="flex: 1 1 140px; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #6B7280">PDC not cleared</span><span style="font-size: 20px; font-weight: 600">₹ 500.00</span></div>
+<div style="flex: 1 1 140px; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; background: #FFFBEB; border-color: #F3D9A8"><span style="font-size: 13px; color: #B45309">Pending to settle</span><span style="font-size: 20px; font-weight: 600; color: #B45309">₹ {{pending}}</span></div>
+<div style="flex: 1 1 140px; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #6B7280">Payment due date</span><span style="font-size: 20px; font-weight: 600">10 Jan 2027</span><span style="font-size: 12px; color: #6B7280">in 24 days</span></div>
+</div>
+<div style="overflow-x: auto; border: 1px solid #E5E7EB; border-radius: 8px">
+<table class="t" style="min-width: 900px">
+<thead><tr><th scope="col" style="width: 14%">Date</th><th scope="col" style="width: 14%">Mode</th><th scope="col" style="width: 26%">Reference</th><th scope="col" style="width: 16%; text-align: right">Amount</th><th scope="col" style="width: 18%">Status</th><th scope="col" style="width: 12%">Added by</th></tr></thead>
+<tbody>
+<tr><td>12 Dec 2026</td><td>UPI</td><td>UTR 434612987215</td><td style="text-align: right">1,000.00</td><td><span style="background: #E8F2DF; color: #2D5C16; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 9999px">Settled</span></td><td>Shrejee Foods</td></tr>
+<tr><td>13 Dec 2026</td><td>Cash</td><td>Voucher CV-0412</td><td style="text-align: right">500.00</td><td><span style="background: #E8F2DF; color: #2D5C16; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 9999px">Settled</span></td><td>Shrejee Foods</td></tr>
+<tr><td>14 Dec 2026</td><td>PDC</td><td>Cheque 004512 · HDFC · dated 05 Jan 2027</td><td style="text-align: right">500.00</td><td><span style="background: #F3F4F6; color: #374151; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 9999px">Clears 05 Jan 2027</span></td><td>Shrejee Foods</td></tr>
+</tbody>
+<tfoot><tr><td>Total paid</td><td><br></td><td><br></td><td style="text-align: right">2,000.00</td><td><br></td><td><br></td></tr></tfoot>
+</table>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="lbl">Add payment</span>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end">
+<div class="fld"><label class="lbl" for="pm">Mode</label><div id="pm" class="sel" style="height: 40px; font-size: 14px"><span>NEFT</span><span aria-hidden="true">▾</span></div></div>
+<div class="fld"><label class="lbl" for="pa">Amount (₹)</label><input id="pa" class="inp" value="{{pending}}" style="text-align: right"></div>
+<div class="fld"><label class="lbl" for="pd">Date</label><input id="pd" class="inp" type="date" value="2026-12-17"></div>
+<div class="fld"><label class="lbl" for="pr">Reference</label><input id="pr" class="inp" placeholder="UTR, cheque no., last 4 digits"></div>
+<button style="height: 40px; border: 1px solid #4A7C2A; border-radius: 6px; background: #fff; color: #2D5C16; font: inherit; font-size: 14px; font-weight: 600">Add payment</button>
+</div>
+<span style="font-size: 12px; color: #6B7280">Modes: Cash, UPI, NEFT, RTGS, Cheque, PDC, Credit card, Debit card, Credit note. A PDC counts as settled only on its cheque date.</span>
+</div>
+</section>
+
+<section aria-label="Bill copy" style="background: #fff; border: 1px solid #E5E7EB; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">Bill copy <span style="font-size: 14px; font-weight: 400; color: #6B7280">(optional)</span></h2><p style="margin: 0; font-size: 13px; color: #6B7280">Attach the paper bill for reference and audit. You can add it later too.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 1 1 360px; border: 1px dashed #C4C9C0; border-radius: 8px; background: #F9FAFB; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A7C2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+<div style="font-size: 14px; color: #374151">Scan with camera or upload the paper bill</div>
+<div style="display: flex; gap: 8px"><button style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; font: inherit; font-size: 14px; font-weight: 500">Scan</button><button style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; font: inherit; font-size: 14px; font-weight: 500">Upload</button></div>
+<div style="font-size: 12px; color: #6B7280">PDF, JPG or PNG · kept for audit</div>
+</div>
+<div style="flex: 1 1 320px; align-self: flex-start; display: flex; align-items: center; gap: 12px; border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px 12px">
+<div style="width: 36px; height: 44px; border-radius: 4px; background: #F3F4F6; border: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: #6B7280">PDF</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">gsy01786-bill.pdf</span><span style="font-size: 12px; color: #6B7280">2 pages · added by SHREEJEE FOODS</span></div>
+<a href="#" style="font-size: 14px; font-weight: 500">View</a>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px">
+<span style="font-size: 13px; color: #6B7280; margin-right: auto">On check: stock goes in at the price chosen on each line.</span>
+<button style="height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: #F3F4F6; color: #111827; font: inherit; font-size: 15px; font-weight: 500">Cancel</button>
+<button style="height: 44px; padding: 0 20px; border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; color: #111827; font: inherit; font-size: 15px; font-weight: 500">Save</button>
+<a href="Accept.dc.html" style="height: 44px; padding: 0 24px; border-radius: 6px; background: #4A7C2A; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center">Mark as checked</a>
+</div>
+</main>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(17,24,39,0.45); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 50; overflow-y: auto">
+<div role="dialog" aria-labelledby="mrpttl" style="width: 100%; max-width: 560px; background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><div style="display: flex; flex-direction: column; gap: 4px"><h2 id="mrpttl" style="margin: 0; font-size: 18px; font-weight: 600">Choose batch</h2><span style="font-size: 13px; color: #6B7280">{{pName}}</span></div><button onClick="{{close}}" aria-label="Close" style="width: 36px; height: 36px; border: 0; background: #F3F4F6; border-radius: 6px; font-size: 18px; cursor: pointer">×</button></div>
+<div style="font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #6B7280">EXISTING BATCHES</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="2">
+<button onClick="{{o.pick}}" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid {{o.border}}; background: {{o.bg}}; border-radius: 8px; font: inherit; cursor: pointer; text-align: left"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600; color: #111827">Price ₹{{o.mrp}}</span><span style="font-size: 12px; color: #6B7280">Batch {{o.batch}} · Exp {{o.exp}}</span></span><span style="font-size: 13px; color: #6B7280; text-align: right">{{o.note}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{notAdding}}" hint-placeholder-val="{{ true }}"><button onClick="{{startAdd}}" style="padding: 12px 14px; border: 1px dashed #4A7C2A; background: #F4F9F0; color: #2D5C16; border-radius: 8px; font: inherit; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 600">+ Add new batch</span><span style="font-size: 12px; font-weight: 400; color: #374151">Create a batch when the price, expiry or barcode on the pack is different from the batches above.</span></button></sc-if>
+<sc-if value="{{adding}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #4A7C2A; background: #F4F9F0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; font-weight: 600; color: #2D5C16">New batch from this bill</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div class="fld"><label class="lbl" for="fm">Price (₹) *</label><input id="fm" class="inp" type="number" step="0.01" value="{{fMrp}}" onChange="{{onMrp}}" placeholder="e.g. 180" style="border-color: {{mrpBorder}}"></div>
+<div class="fld"><label class="lbl" for="fp">Unit price (₹)</label><input id="fp" class="inp" type="number" step="0.01" value="{{fPrice}}" onChange="{{onPrice}}"></div>
+<div class="fld"><label class="lbl" for="ft">Tax %</label><select id="ft" class="inp" value="{{fTax}}" onChange="{{onTax}}" style="cursor: pointer"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>
+<div class="fld"><label class="lbl" for="fb">Barcode</label><input id="fb" class="inp" value="{{fBar}}" onChange="{{onBar}}" placeholder="Scan or type"></div>
+<div class="fld"><label class="lbl" for="fe">Expiry date</label><input id="fe" class="inp" type="date" value="{{fExp}}" onChange="{{onExp}}"></div>
+<div class="fld"><label class="lbl" for="fn">Batch number</label><input id="fn" class="inp" value="{{fBatch}}" onChange="{{onBatch}}" placeholder="From the pack"></div>
+</div>
+<sc-if value="{{mrpErr}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #D0272C">Enter the price to add the batch.</span></sc-if>
+<span style="font-size: 12px; color: #374151">Stock from this bill goes into the new batch. Old batches keep their own stock and price.</span>
+<div style="display: flex; justify-content: flex-end; gap: 8px"><button onClick="{{cancelAdd}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #fff; font: inherit; font-size: 14px; cursor: pointer">Cancel</button><button onClick="{{useNew}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #4A7C2A; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Add batch</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div></template>
+<div id="accept" style="display: none; position: fixed; inset: 0; background: rgba(17,24,39,0.45); align-items: center; justify-content: center; padding: 24px; z-index: 60; overflow-y: auto; font-family: Inter, system-ui, sans-serif">
+<div role="dialog" aria-modal="true" aria-labelledby="ttl" style="width: 100%; max-width: 640px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); box-sizing: border-box; background: #fff; font-family: Inter, system-ui, sans-serif; color: #111827; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 id="ttl" style="margin: 0; font-size: 22px; font-weight: 500">Mark invoice as checked?</h1>
+<p style="margin: 0; font-size: 14px; color: #6B7280">Invoice gsy01786 · DHRUV MEDICOS PRIVATE LTD</p>
+</div>
+
+<div style="background: #FFFBEB; border: 1px solid #F3D9A8; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 15px; font-weight: 600; color: #B45309">1 new batch</div>
+<p style="margin: 0; font-size: 14px; color: #374151">Sunsilk Black Shine Shampoo 180ml: batch <b>SS-2612</b> at price <b>₹180</b> (exp Nov 2028) is added with 3 units. Batch SS-2410 at ₹173 (2 units) stays as it is.</p>
+</div>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 15px; font-weight: 600">Stock in</div>
+<p style="margin: 0; font-size: 14px; color: #374151">17 units across 6 items (16 billed + 1 free) go into (Sayapiazza) Shrejee Foods, each at the price chosen. A goods receipt is created and linked.</p>
+</div>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 15px; font-weight: 600">Bill copy</div>
+<p style="margin: 0; font-size: 14px; color: #374151">gsy01786-bill.pdf (2 pages) is saved with the invoice for audit.</p>
+</div>
+
+<div style="border: 1px solid #4A7C2A; background: #F4F9F0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 15px; font-weight: 600; color: #2D5C16">Payable to supplier</div>
+<p style="margin: 0; font-size: 14px; color: #374151">Net payable ₹3,672.00 · Settled ₹1,500.00 · PDC ₹500.00 · Pending ₹1,672.00 · Payment due 10 Jan 2027. Status changes to Checked.</p>
+</div>
+
+<div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: auto; padding-top: 8px">
+<a href="Main.dc.html" style="height: 44px; padding: 0 20px; border-radius: 6px; background: #F3F4F6; color: #111827; font-size: 15px; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center">Go back</a>
+<button style="height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: #4A7C2A; color: #fff; font: inherit; font-size: 15px; font-weight: 600">Mark as checked</button>
+</div>
+</div>
+</div>
+<script>
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) { this.state = Object.assign({}, this.state, typeof patch === 'function' ? patch(this.state) : patch); render(); }
+  forceUpdate() { render(); }
+}
+
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.state = { po: false, ro: true, before: true, sun: '0', tcs: '0', tds: '0',
+  discs: [{ name: 'Offline display discount', type: '%', value: '1' }, { name: 'Online banner promotion discount', type: '₹', value: '50' }, { name: 'Cash discount', type: '%', value: '0.5' }],
+  row: null, adding: false, err: false, f: {}, upEdit: {},
+  sel: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 'new', 6: 0 },
+  added: { 5: { mrp: '180', price: '132.64', tax: '5', bar: '8901030965438', exp: '2028-11-30', batch: 'SS-2612' } } };
+}
+renderVals() {
+const { po, ro, before, row, adding, err, f, sel, added, discs, sun, tcs, tds, upEdit } = this.state;
+const r2 = (x) => Math.round(x * 100) / 100;
+const fmt = (x) => r2(x).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (x) => { const n = parseFloat(x); return isNaN(n) ? 0 : n; };
+const lines = [[210.39, 5], [545.62, 5], [563.25, 18], [350.48, 5], [389.96, 5], [1471.95, 5]];
+const base = lines.reduce((a, l) => a + l[0], 0);
+const gst0 = lines.reduce((a, l) => a + r2(l[0] * l[1] / 100), 0);
+let run = before ? base : base + gst0; let dsum = 0;
+const amts = discs.map((d) => { const a = d.type === '%' ? r2(run * num(d.value) / 100) : r2(num(d.value)); run -= a; dsum += a; return a; });
+let taxable, gst;
+if (before) { const f = base ? (base - dsum) / base : 0; taxable = base - dsum; gst = lines.reduce((a, l) => a + r2(l[0] * f * l[1] / 100), 0); }
+else { taxable = base; gst = gst0; }
+const cg = Math.ceil(r2(gst) * 100 / 2) / 100, sg = r2(gst - cg);
+const totalValue = before ? taxable + gst + num(sun) + num(tcs) : base + gst0 - dsum + num(sun) + num(tcs);
+const inv = ro ? Math.round(totalValue) : r2(totalValue);
+const roff = r2(inv - totalValue);
+const netPay = inv - num(tds);
+const setD = (idx, patch) => this.setState({ discs: discs.map((d, k) => k === idx ? { ...d, ...patch } : d) });
+const on = '#4A7C2A', off = '#D1D5DB';
+const pick = (x) => x ? { b: '#4A7C2A', bg: '#F4F9F0', c: '#2D5C16' } : { b: '#D1D5DB', bg: '#FFFFFF', c: '#374151' };
+const bf = pick(before), af = pick(!before);
+const B = (mrp, batch, exp, stock) => ({ mrp, batch, exp, stock });
+const items = {
+1: { name: 'Clinic All Clear Hair Oil 75ml', price: '70.13', tax: '5', bar: '8901030712346', b: [B('81', 'CL-2311', 'Oct 2027', 2), B('75', 'CL-2207', 'Jun 2026', 0)] },
+2: { name: 'Dove Intense Repair Bio Protein 340ml', price: '272.81', tax: '5', bar: '8901030874512', b: [B('435', 'DV-2410', 'Sep 2027', 1)] },
+3: { name: 'Dove Conditioner Intense Repair 175ml', price: '187.75', tax: '18', bar: '8901030901287', b: [B('313', 'DC-2409', 'Aug 2027', 2), B('299', 'DC-2306', 'Mar 2026', 0)] },
+4: { name: 'Indulekha Bringha Oil 50ml', price: '175.24', tax: '5', bar: '8901030789553', b: [B('252', 'IN-2408', 'Jul 2027', 1)] },
+5: { name: 'Sunsilk Black Shine Shampoo 180ml', price: '132.64', tax: '5', bar: '8901030965438', b: [B('173', 'SS-2410', 'Oct 2027', 2), B('165', 'SS-2307', 'Jul 2026', 0)] },
+6: { name: 'Tresemme Sham Keratin Smooth 580ml', price: '490.65', tax: '5', bar: '8901030832160', b: [B('966', 'TR-2411', 'Nov 2027', 1)] }
+};
+const expFmt = (d) => { if (!d) return '—'; const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const p = String(d).split('-'); return p.length === 3 ? m[+p[1] - 1] + ' ' + p[0] : d; };
+const v = {};
+for (let k = 1; k <= 6; k++) {
+const it = items[k], nb = added[k], isNew = sel[k] === 'new' && nb;
+const cur = isNew ? nb : it.b[sel[k]];
+v['m' + k] = cur.mrp;
+v['n' + k] = !!isNew;
+v['bc' + k] = isNew ? '#B45309' : '#D1D5DB';
+v['bg' + k] = isNew ? '#FFFBEB' : '#FFFFFF';
+v['up' + k] = upEdit[k] !== undefined ? upEdit[k] : (isNew && nb.price ? nb.price : it.price);
+v['onUp' + k] = (e) => this.setState({ upEdit: { ...upEdit, [k]: e.target.value } });
+v['tx' + k] = isNew && nb.tax ? nb.tax : it.tax;
+v['bar' + k] = isNew && nb.bar ? nb.bar : it.bar;
+v['open' + k] = () => this.setState({ row: k, adding: false, err: false });
+}
+let opts = [];
+if (row) {
+const it = items[row];
+const list = it.b.map((x, q) => ({ ...x, key: q, note: x.stock + ' in stock' }));
+if (added[row]) list.push({ mrp: added[row].mrp, batch: added[row].batch || '—', exp: expFmt(added[row].exp), key: 'new', note: 'New from this bill' });
+opts = list.map((x) => ({ mrp: x.mrp, batch: x.batch, exp: x.exp, note: sel[row] === x.key ? x.note + ' · selected' : x.note,
+  border: sel[row] === x.key ? '#4A7C2A' : '#E5E7EB', bg: sel[row] === x.key ? '#F4F9F0' : '#FFFFFF',
+  pick: () => { const u = { ...upEdit }; delete u[row]; this.setState({ sel: { ...sel, [row]: x.key }, row: null, upEdit: u }); } }));
+}
+const setF = (patch) => this.setState({ f: { ...f, ...patch }, err: false });
+return {
+...v,
+open: !!row, pName: row ? items[row].name : '', opts,
+close: () => this.setState({ row: null }),
+adding, notAdding: !adding,
+fMrp: f.mrp || '', fPrice: f.price || '', fTax: f.tax || '5', fBar: f.bar || '', fExp: f.exp || '', fBatch: f.batch || '',
+mrpErr: err, mrpBorder: err ? '#D0272C' : '#D1D5DB',
+onMrp: (e) => setF({ mrp: e.target.value }), onPrice: (e) => setF({ price: e.target.value }), onTax: (e) => setF({ tax: e.target.value }),
+onBar: (e) => setF({ bar: e.target.value }), onExp: (e) => setF({ exp: e.target.value }), onBatch: (e) => setF({ batch: e.target.value }),
+startAdd: () => { const it = items[row]; this.setState({ adding: true, err: false, f: { mrp: '', price: it.price, tax: it.tax, bar: it.bar, exp: '', batch: '' } }); },
+cancelAdd: () => this.setState({ adding: false, err: false }),
+useNew: () => { const m = String(f.mrp || '').trim(); if (!m) { this.setState({ err: true }); return; } const u = { ...upEdit }; delete u[row]; this.setState({ sel: { ...sel, [row]: 'new' }, added: { ...added, [row]: { ...f, mrp: m, tax: f.tax || '5' } }, row: null, adding: false, upEdit: u }); },
+poOn: po, poOff: !po, poBg: po ? on : off, poKnob: po ? '21px' : '3px',
+poLabel: po ? 'On' : 'Off · direct bill',
+togglePo: () => this.setState({ po: !po }),
+roOn: ro, roBg: ro ? on : off, roKnob: ro ? '21px' : '3px',
+roLabel: ro ? 'On · to nearest ₹1' : 'Off · exact amount',
+toggleRo: () => this.setState({ ro: !ro }),
+roAmt: (roff >= 0 ? '+ ' : '− ') + fmt(Math.abs(roff)),
+invTotal: fmt(inv), total: fmt(netPay), pending: fmt(Math.max(netPay - 2000, 0)),
+taxable: fmt(taxable), cgst: fmt(cg), sgst: fmt(sg), totalValue: fmt(totalValue),
+sun: fmt(num(sun)), tcs: fmt(num(tcs)), tds: fmt(num(tds)), vSun: sun, vTcs: tcs, vTds: tds,
+onSun: (e) => this.setState({ sun: e.target.value }), onTcs: (e) => this.setState({ tcs: e.target.value }), onTds: (e) => this.setState({ tds: e.target.value }),
+nDisc: discs.length, discTotal: fmt(dsum),
+discs: discs.map((d, k) => ({ ...d, amt: fmt(amts[k]),
+  onName: (e) => setD(k, { name: e.target.value }), onType: (e) => setD(k, { type: e.target.value }), onValue: (e) => setD(k, { value: e.target.value }),
+  remove: () => this.setState({ discs: discs.filter((x, q) => q !== k) }) })),
+addDisc: () => this.setState({ discs: [...discs, { name: 'Trade discount', type: '%', value: '0' }] }),
+beforeOn: before, afterOn: !before,
+beforeBorder: bf.b, beforeBg: bf.bg, beforeColor: bf.c,
+afterBorder: af.b, afterBg: af.bg, afterColor: af.c,
+setBefore: () => this.setState({ before: true }),
+setAfter: () => this.setState({ before: false })
+};
+}
+}
+
+const HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+const WHOLE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+function look(scope, path) {
+  if (path === 'true') return true; if (path === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v;
+}
+function interp(str, scope) { return str.replace(HOLE, (_, p) => { const v = look(scope, p); return v == null ? '' : String(v); }); }
+function proc(node, scope) {
+  if (node.nodeType === 3) { if (node.nodeValue.includes('{{')) node.nodeValue = interp(node.nodeValue, scope); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'sc-if') {
+    const m = WHOLE.exec(node.getAttribute('value') || ''); const ok = m ? !!look(scope, m[1]) : false;
+    const frag = document.createDocumentFragment();
+    if (ok) { while (node.firstChild) frag.appendChild(node.firstChild); [...frag.childNodes].forEach((c) => proc(c, scope)); }
+    node.replaceWith(frag); return;
+  }
+  if (tag === 'sc-for') {
+    const m = WHOLE.exec(node.getAttribute('list') || ''); const list = (m && look(scope, m[1])) || [];
+    const as = node.getAttribute('as') || 'item'; const frag = document.createDocumentFragment();
+    list.forEach((it, i) => { const s = Object.assign(Object.create(scope), { [as]: it, $index: i });
+      [...node.childNodes].forEach((c) => { const cl = c.cloneNode(true); frag.appendChild(cl); proc(cl, s); }); });
+    node.replaceWith(frag); return;
+  }
+  let selVal = null;
+  for (const a of [...node.attributes]) {
+    const n = a.name, v = a.value;
+    if (n.startsWith('hint-')) { node.removeAttribute(n); continue; }
+    if (n.startsWith('on')) { node.removeAttribute(n); const m = WHOLE.exec(v); const fn = m && look(scope, m[1]);
+      if (typeof fn === 'function') node.addEventListener(n.slice(2), fn); continue; }
+    if (v.includes('{{')) { const val = interp(v, scope); node.setAttribute(n, val); if (n === 'value') { node.value = val; if (tag === 'select') selVal = val; } }
+    else if (n === 'value' && tag === 'select') selVal = v;
+  }
+  [...node.childNodes].forEach((c) => proc(c, scope));
+  if (selVal !== null) node.value = selVal;
+}
+const tpl = document.getElementById('tpl');
+const comp = new Component({});
+function render() {
+  const frag = tpl.content.cloneNode(true);
+  const vals = comp.renderVals();
+  [...frag.childNodes].forEach((c) => proc(c, vals));
+  document.getElementById('app').replaceChildren(frag);
+}
+render();
+const acc = document.getElementById('accept');
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]'); if (!a) return;
+  const h = a.getAttribute('href');
+  if (h === 'Accept.dc.html') { e.preventDefault(); acc.style.display = 'flex'; }
+  else if (h === 'Main.dc.html') { e.preventDefault(); acc.style.display = 'none'; }
+  else if (h === '#') e.preventDefault();
+});
+acc.addEventListener('click', (e) => { if (e.target === acc) acc.style.display = 'none'; });
+
+</script>
+</body>
+</html>
