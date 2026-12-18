@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live stock · Fresh by Brham</title>
+<style>
+  :root{
+    --green:#4A7C2A; --green-dark:#2D5C16; --green-text:#3F7D20; --tint:#F4F9F0; --badge:#E8F2DF;
+    --ink:#111827; --text:#374151; --muted:#6B7280; --border:#E5E7EB; --input:#D1D5DB;
+    --surface:#F9FAFB; --ghost:#F3F4F6; --danger:#991B1B; --danger-soft:#FEE2E2;
+    --warn:#B45309; --warn-soft:#FFFBEB; --side:#1B1E18;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--ink);background:#fff}
+  header{background:var(--side);color:#E5E7E1;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header .logo{font-weight:700;font-size:18px;color:#fff}
+  header .logo span{color:#7CC242}
+  header .who{color:#A8B0A3;font-size:14px}
+  header select{margin-left:auto}
+  main{max-width:1500px;margin:0 auto;padding:20px}
+  h1{font-size:26px;font-weight:500;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .live{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--green-text)}
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .live.off{color:var(--muted)} .live.off i{background:var(--input)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  input,select{font:inherit;color:var(--ink);border:1px solid var(--input);border-radius:4px;padding:0 10px;height:40px;background:#fff}
+  input:focus,select:focus{outline:2px solid var(--green);outline-offset:-1px}
+  .search{flex:1 1 260px;min-width:0}
+  .chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--text)}
+  .chip[aria-pressed="true"]{background:var(--tint);border-color:var(--green);color:var(--green-dark);font-weight:600}
+  .btn{height:40px;padding:0 16px;border-radius:4px;border:0;font:inherit;font-weight:600;cursor:pointer}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.primary:hover{background:var(--green-dark)}
+  .btn.ghost{background:var(--ghost);color:var(--ink)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .layout{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  /* category list */
+  .cats{flex:0 1 240px;border:1px solid var(--border);border-radius:10px;padding:8px;position:sticky;top:12px;max-height:calc(100vh - 40px);overflow:auto}
+  .cats button{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;border:0;background:none;font:inherit;font-size:14px;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer;color:var(--text)}
+  .cats button:hover{background:var(--surface)}
+  .cats button[aria-pressed="true"]{background:var(--tint);color:var(--green-dark);font-weight:600}
+  .cats .n{font-size:12px;color:var(--muted);white-space:nowrap}
+  .cats .n b{color:var(--danger);font-weight:600}
+  .content{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
+  .group{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border)}
+  .ghead h2{margin:0;font-size:17px;font-weight:600}
+  .ghead .n{font-size:13px;color:var(--muted)}
+  .tbox{overflow-x:auto}
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  th{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);background:#fff}
+  td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr.sel{background:var(--tint)}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .pname{font-weight:500;background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--ink);text-align:left;cursor:pointer}
+  .pname:hover{text-decoration:underline;color:var(--green-dark)}
+  .sku{color:var(--muted);font-size:13px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+  .tag.ok{background:var(--badge);color:var(--green-dark)}
+  .tag.low{background:var(--warn-soft);color:var(--warn)}
+  .tag.out{background:var(--danger-soft);color:var(--danger)}
+  .tag.hid{background:var(--ghost);color:var(--text)}
+  /* inline stock editor */
+  .qs{display:flex;gap:4px;align-items:center;justify-content:flex-end}
+  .qs button.s{width:34px;height:34px;border-radius:4px;border:1px solid var(--input);background:#fff;font-size:16px;cursor:pointer}
+  .qs input{width:72px;height:34px;text-align:center;padding:0 4px}
+  .cell-in{width:84px;height:34px;text-align:right;padding:0 8px}
+  .cell-in.dirty,.qs input.dirty{border-color:var(--green);background:var(--tint);font-weight:600}
+  .qs input.dirty{border-color:var(--green);background:var(--tint);font-weight:600}
+  .savebar{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;margin-top:12px}
+  .savebar[hidden],.layout[hidden],.live[hidden]{display:none}
+  .qs .save{height:34px;padding:0 12px;border-radius:4px;border:1px solid var(--green);background:#fff;color:var(--green-dark);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .qs .save:disabled{border-color:var(--border);color:var(--muted);cursor:default}
+  .flash{animation:fl 1.2s}
+  @keyframes fl{from{background:#FFF3C4}to{background:transparent}}
+  @media (prefers-reduced-motion:reduce){.flash{animation:none}}
+  /* edit panel */
+  .panel{flex:1 1 360px;max-width:420px;border:1px solid var(--border);border-radius:10px;position:sticky;top:12px}
+  .panel .head{padding:16px 20px;border-bottom:1px solid var(--border)}
+  .panel .body{padding:16px 20px;display:flex;flex-direction:column;gap:18px;max-height:calc(100vh - 200px);overflow:auto}
+  .panel .foot{padding:12px 20px;border-top:1px solid var(--border);background:var(--surface);display:flex;gap:8px;justify-content:flex-end}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin:0 0 8px}
+  .big{font-size:32px;font-weight:500}
+  .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text);font-weight:500}
+  label input,label select{width:100%}
+  .check{flex-direction:row;align-items:center;gap:8px;font-size:14px}
+  .check input{width:18px;height:18px;accent-color:var(--green)}
+  .preview{font-size:14px;color:var(--text);background:var(--surface);border-radius:6px;padding:8px 12px}
+  .log{font-size:13px;display:flex;flex-direction:column;gap:6px}
+  .log div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);padding-bottom:6px}
+  .plus{color:var(--green-text);font-weight:600}.minus{color:var(--danger);font-weight:600}
+  .empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--input);border-radius:10px}
+  .msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:10px 16px;border-radius:6px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.12);max-width:90vw;z-index:9}
+  .msg.ok{background:var(--ink);color:#fff}.msg.err{background:var(--danger);color:#fff}
+  details{font-size:12px;color:var(--muted)} pre{white-space:pre-wrap;word-break:break-all;margin:6px 0 0}
+  @media (max-width:800px){.cell-in{width:64px}.cats{flex:1 1 100%;position:static;max-height:200px}.panel{max-width:none;position:static}.hide-sm{display:none}td,th{padding:8px}.qs input{width:56px}.qs .save{padding:0 8px}.qs button.s{width:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span>Z</span>opping</div>
+  <div class="who">Fresh by Brham · Stock and price</div>
+  <select id="store" aria-label="Store"></select>
+</header>
+
+<main>
+  <h1>Live stock and price</h1>
+  <div class="sub">
+    <span id="count">Loading…</span>
+    <span class="live" id="liveTag"><i></i><span id="liveTxt">Live</span></span>
+    <span id="updated"></span>
+  </div>
+
+  <div class="bar">
+    <input class="search" id="q" type="search" placeholder="Search product name or SKU" aria-label="Search">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="low" aria-pressed="false">Low stock</button>
+    <button class="chip" data-f="out" aria-pressed="false">Out of stock</button>
+    <button class="chip" data-f="hidden" aria-pressed="false">Hidden</button>
+    <label class="check" style="margin-left:auto"><input type="checkbox" id="liveOn" checked> Refresh every 30 sec</label>
+    <button class="btn ghost" id="reload">Refresh now</button>
+  </div>
+
+  <div class="layout" id="layout">
+    <nav class="cats" id="cats" aria-label="Categories"></nav>
+    <div class="content"><div id="groups" style="display:flex;flex-direction:column;gap:20px"></div>
+      <div class="savebar" id="savebar" hidden><span id="saveTxt"></span><span style="display:flex;gap:8px"><button class="btn ghost" id="undoAll">Undo all</button><button class="btn primary" id="saveAll">Save all</button></span></div>
+    </div>
+
+    <aside class="panel" id="panel" hidden>
+      <div class="head">
+        <p class="eyebrow">Selected product</p>
+        <div style="font-weight:600" id="pName"></div>
+        <div class="sku" id="pSku"></div>
+      </div>
+      <div class="body">
+        <div>
+          <p class="eyebrow">Live stock</p>
+          <div class="big" id="pStock">–</div>
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="unlimited"> Always in stock (unlimited)</label>
+        </div>
+        <div>
+          <p class="eyebrow">Show on store</p>
+          <select id="status" aria-label="Status" style="width:100%">
+            <option value="ENABLED">Enabled — customers can buy</option>
+            <option value="HIDDEN">Hidden — not shown</option>
+          </select>
+        </div>
+        <div>
+          <p class="eyebrow">Location in store</p>
+          <div class="row3">
+            <label>Aisle<input id="aisle"></label>
+            <label>Rack<input id="rack"></label>
+            <label>Position<input id="pos"></label>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Recent stock changes</p>
+          <div class="log" id="log"><span class="sku">–</span></div>
+        </div>
+        <details><summary>Last API response</summary><pre id="raw"></pre></details>
+      </div>
+      <div class="foot">
+        <button class="btn ghost" id="cancel">Close</button>
+        <button class="btn primary" id="save">Save details</button>
+      </div>
+    </aside>
+  </div>
+</main>
+<div id="msg" class="msg" hidden></div>
+
+<script>
+/* ===== SETTINGS: kept in the script only, never shown on the page ===== */
+const CONFIG = {
+  token: '1797581794120722013.zop6b24ebe26665d.IBYHW',
+  organizationId: '31801',
+  stores: [{ id: '32895', name: 'Fresh by Brham' }],
+};
+/* ====================================================================== */
+const $ = id => document.getElementById(id);
+const LOW = 5;             // "Low stock" = stock at or below this
+const LIVE_SECONDS = 30;   // auto refresh gap
+let cfg = null, rows = [], cats = {}, filter = 'all', catSel = 'all', sel = null, timer = null, busy = false;
+
+/* ---------- helpers ---------- */
+function toast(t, err) { const m = $('msg'); m.textContent = t; m.className = 'msg ' + (err ? 'err' : 'ok'); m.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => m.hidden = true, err ? 6000 : 2500); }
+const num = v => (v === null || v === undefined || v === '' || isNaN(+v)) ? null : +v;
+const money = v => v === null ? '–' : '₹' + (+v).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const storeId = () => $('store').value;
+const storeNum = () => isNaN(+storeId()) ? storeId() : +storeId();
+
+function getKey() { try { return localStorage.getItem('fbbKey') || ''; } catch { return ''; } }
+let DIRECT = null;   // set when the page runs without its server: calls go straight to Zopping
+const ZOP = 'https://zopping.com';
+async function api(path, opts = {}, retry = true) {
+  if (DIRECT) {
+    const u = new URL(ZOP + path); const method = (opts.method || 'GET').toUpperCase(); let body = opts.body;
+    if (method === 'GET') u.searchParams.set('organizationId', DIRECT.org);
+    else { const o = body ? JSON.parse(body) : {}; o.organizationId = DIRECT.org; body = JSON.stringify(o); }
+    const r = await fetch(u, { method, body, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': 'Bearer ' + DIRECT.token } });
+    const text = await r.text(); let json; try { json = JSON.parse(text); } catch { json = { raw: text }; }
+    if (r.status === 401) { setLive(false); $('count').textContent = 'Token not accepted. Update the token in the script settings.'; }
+    if (!r.ok) { const e = new Error(json.message || json.error || ('Error ' + r.status)); e.status = r.status; e.body = json; throw e; }
+    return json;
+  }
+  const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', 'X-Access-Key': getKey() } });
+  if (r.status === 401 && retry) {
+    const k = prompt('Enter the access key for this page'); if (k) { try { localStorage.setItem('fbbKey', k.trim()); } catch {} return api(path, opts, false); }
+  }
+  const text = await r.text();
+  let json; try { json = JSON.parse(text); } catch { json = { raw: text }; }
+  if (!r.ok) { const e = new Error(json.message || json.error || ('Error ' + r.status)); e.status = r.status; e.body = json; throw e; }
+  return json;
+}
+function findArr(o, keys, d = 0) {
+  if (!o || typeof o !== 'object' || d > 4) return null;
+  for (const k of keys) if (Array.isArray(o[k])) return o[k];
+  for (const v of Object.values(o)) { const f = findArr(v, keys, d + 1); if (f) return f; }
+  return null;
+}
+function findItem(o, d = 0) {
+  if (!o || typeof o !== 'object' || d > 5) return null;
+  if (!Array.isArray(o) && ('stock' in o || 'mrp' in o)) return o;
+  for (const v of Object.values(o)) { const f = findItem(v, d + 1); if (f) return f; }
+  return null;
+}
+function storeData(v) {
+  const s = v.storeSpecificData;
+  if (Array.isArray(s)) return s.find(x => String(x.storeId) === String(storeId())) || s[0] || {};
+  return s || {};
+}
+function state(r) {
+  if (r.status === 'HIDDEN') return 'hidden';
+  if (r.unlimited || r.stock === null) return 'ok';
+  if (r.stock <= 0) return 'out';
+  if (r.stock <= LOW) return 'low';
+  return 'ok';
+}
+const tagHtml = r => ({ ok: '<span class="tag ok">In stock</span>', low: '<span class="tag low">Low</span>', out: '<span class="tag out">Out</span>', hidden: '<span class="tag hid">Hidden</span>' })[state(r)];
+
+/* ---------- products + live stock ---------- */
+// Product list gives names and categories. Stock and price come from the inventory call,
+// which returns one entry per variant id, in the same order as asked (null if not stocked).
+let loading = false;
+function progress(t) { $('count').textContent = t; }
+function toRows(list, out) {
+  for (const p of list) {
+    const pc = p.primaryCategory;
+    const catId = p.primaryCategoryId ?? pc?.id ?? 'none';
+    if (pc && !cats[catId]) cats[catId] = (pc.parentCategory?.name ? pc.parentCategory.name + ' › ' : '') + pc.name;
+    const vars = Array.isArray(p.variants) && p.variants.length ? p.variants : [p];
+    for (const v of vars) out.push({
+      id: v.id, productId: p.id, catId,
+      name: p.name, vname: v !== p && v.name && v.name !== p.name ? v.name : '',
+      sku: v.clientItemId || p.clientItemId || '',
+      stock: null, mrp: null, discount: null, unlimited: false, status: v.status || p.status || 'ENABLED', noItem: false,
+    });
+  }
+}
+async function fetchProducts() {
+  const LIM = 100, get = pg => api(`/api/catalogue-service/product?storeId=${storeId()}&limit=${LIM}&page=${pg}`);
+  progress('Loading products…');
+  const first = await get(1);
+  const total = num(first.data?.count ?? first.count) || 0;
+  const pages = Math.min(50, Math.ceil(total / LIM));
+  const results = [first]; let done = 1;
+  const rest = []; for (let pg = 2; pg <= pages; pg++) rest.push(pg);
+  async function worker() { while (rest.length) { const pg = rest.shift(); results[pg - 1] = await get(pg); done++; progress(`Loading products… ${Math.min(done * LIM, total)} of ${total}`); } }
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  const out = [];
+  results.forEach(res => toRows(findArr(res, ['product', 'products']) || [], out));
+  return out;
+}
+async function fetchStock(list) {
+  const map = new Map(), size = 60, chunks = []; let got = 0;
+  for (let i = 0; i < list.length; i += size) chunks.push(list.slice(i, i + size));
+  let i = 0;
+  async function worker() {
+    while (i < chunks.length) {
+      const ch = chunks[i++];
+      const res = await api(`/api/inventory-service/item?storeId=${storeId()}&productId=${ch.map(r => r.id).join(',')}`);
+      const arr = Array.isArray(res.data) ? res.data : (findArr(res, ['data', 'item', 'items']) || []);
+      ch.forEach((r, k) => map.set(String(r.id), arr[k] || null));
+      got += ch.length; if (loading) progress(`Loading stock and price… ${got} of ${list.length}`);
+    }
+  }
+  await Promise.all([worker(), worker(), worker(), worker(), worker()]);
+  return map;
+}
+function applyItem(r, it) {
+  if (!it) { r.noItem = true; return false; }
+  const n = { stock: num(it.stock), mrp: num(it.mrp), discount: num(it.discount), unlimited: !!it.unlimitedStock, status: it.status || r.status, location: it.location || {} };
+  const changed = n.stock !== r.stock || n.mrp !== r.mrp || n.discount !== r.discount || n.unlimited !== r.unlimited || n.status !== r.status;
+  Object.assign(r, n, { noItem: false });
+  return changed;
+}
+const catName = id => id === 'none' ? 'No category' : (cats[id] || 'Category ' + id);
+
+async function loadAll() {
+  loading = true; rows = []; cats = {}; renderAll(); $('liveTag').hidden = true;
+  try {
+    const list = await fetchProducts();
+    const map = await fetchStock(list);
+    list.forEach(r => applyItem(r, map.get(String(r.id))));
+    rows = list;
+    stamp();
+    loading = false;
+  } catch (e) { loading = false; renderAll(); $('count').textContent = 'Could not load: ' + e.message; toast(e.message, true); return; }
+  $('liveTag').hidden = false;
+  renderAll();
+}
+
+// Live refresh: re-read stock and price only; never touch a row you are editing
+async function refreshLive() {
+  if (busy || document.hidden || !rows.length) return;
+  busy = true;
+  try {
+    const map = await fetchStock(rows);
+    let changed = false;
+    for (const r of rows) { if (r.edit) continue; if (applyItem(r, map.get(String(r.id)))) { r.flash = true; changed = true; } }
+    stamp();
+    if (changed) renderAll();
+  } catch (e) { $('updated').textContent = 'Refresh failed: ' + e.message; }
+  busy = false;
+}
+function stamp() { $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN'); }
+function setLive(on) {
+  clearInterval(timer); timer = on ? setInterval(refreshLive, LIVE_SECONDS * 1000) : null;
+  $('liveTag').classList.toggle('off', !on); $('liveTxt').textContent = on ? 'Live' : 'Paused';
+}
+
+/* ---------- render ---------- */
+function visible() {
+  const q = $('q').value.trim().toLowerCase();
+  return rows.filter(r => (!q || (r.name + ' ' + (r.vname || '')).toLowerCase().includes(q) || r.sku.toLowerCase().includes(q)) && (filter === 'all' || state(r) === filter));
+}
+function renderAll() { renderCats(); renderGroups(); }
+
+function renderCats() {
+  const groups = {};
+  for (const r of rows) (groups[r.catId] ||= []).push(r);
+  const ids = Object.keys(groups).sort((a, b) => catName(a).localeCompare(catName(b)));
+  const outAll = rows.filter(r => state(r) === 'out').length;
+  $('cats').innerHTML = `<button data-cat="all" aria-pressed="${catSel === 'all'}"><span>All categories</span><span class="n">${rows.length}${outAll ? ` · <b>${outAll} out</b>` : ''}</span></button>` +
+    ids.map(id => { const g = groups[id], out = g.filter(r => state(r) === 'out').length;
+      return `<button data-cat="${esc(id)}" aria-pressed="${String(catSel) === String(id)}"><span>${esc(catName(id))}</span><span class="n">${g.length}${out ? ` · <b>${out} out</b>` : ''}</span></button>`; }).join('');
+  if (!loading) $('count').textContent = `${rows.length} items · ${ids.length} categories`;
+}
+
+const cur = (r, k) => (r.edit && k in r.edit) ? r.edit[k] : r[k];
+const isDirty = (r, k) => !!(r.edit && k in r.edit);
+function rowHtml(r) {
+  const mrp = cur(r, 'mrp'), disc = cur(r, 'discount'), stock = cur(r, 'stock');
+  return `<tr data-id="${esc(r.id)}" class="${sel && sel.id === r.id ? 'sel' : ''} ${r.flash ? 'flash' : ''}">
+    <td><button class="pname" data-act="open">${esc(r.name)}</button><div class="sku">${r.vname ? esc(r.vname) + ' · ' : ''}${esc(r.sku)} ${tagHtml(r)}</div></td>
+    <td class="num"><input class="cell-in ${isDirty(r, 'mrp') ? 'dirty' : ''}" type="number" step="any" min="0" data-f="mrp" value="${esc(mrp ?? '')}" aria-label="MRP for ${esc(r.name)}"></td>
+    <td class="num hide-sm"><input class="cell-in ${isDirty(r, 'discount') ? 'dirty' : ''}" type="number" step="any" min="0" data-f="discount" value="${esc(disc ?? '')}" aria-label="Discount for ${esc(r.name)}"></td>
+    <td class="num hide-sm" data-price title="${r.noItem ? 'Not set up in this store' : ''}">${mrp === null ? '–' : money(mrp - (disc || 0))}</td>
+    <td>${r.unlimited ? '<div class="qs sku">Unlimited</div>' : `<div class="qs">
+      <button class="s" data-act="minus" aria-label="Remove 1 from ${esc(r.name)}">−</button>
+      <input type="number" step="any" min="0" value="${esc(stock ?? '')}" data-f="stock" class="${isDirty(r, 'stock') ? 'dirty' : ''}" aria-label="Stock for ${esc(r.name)}">
+      <button class="s" data-act="plus" aria-label="Add 1 to ${esc(r.name)}">+</button></div>`}</td>
+    <td class="num"><div class="qs"><button class="save" data-act="save" ${r.edit ? '' : 'disabled'}>Save</button></div></td>
+  </tr>`;
+}
+function renderGroups() {
+  const list = visible().filter(r => catSel === 'all' || String(r.catId) === String(catSel));
+  const groups = {};
+  for (const r of list) (groups[r.catId] ||= []).push(r);
+  const ids = Object.keys(groups).sort((a, b) => catName(a).localeCompare(catName(b)));
+  $('groups').innerHTML = ids.length ? ids.map(id => {
+    const g = groups[id].sort((a, b) => a.name.localeCompare(b.name));
+    const out = g.filter(r => state(r) === 'out').length, low = g.filter(r => state(r) === 'low').length;
+    return `<section class="group">
+      <div class="ghead"><h2>${esc(catName(id))}</h2><span class="n">${g.length} ${g.length === 1 ? 'item' : 'items'}${out ? ` · ${out} out of stock` : ''}${low ? ` · ${low} low` : ''}</span></div>
+      <div class="tbox"><table>
+        <thead><tr><th scope="col" style="width:30%">Product</th><th scope="col" class="num" style="width:12%">MRP ₹</th><th scope="col" class="num hide-sm" style="width:12%">Discount ₹</th><th scope="col" class="num hide-sm" style="width:11%">Price</th><th scope="col" class="num" style="width:25%">Live stock</th><th scope="col" style="width:10%"><br></th></tr></thead>
+        <tbody>${g.map(rowHtml).join('')}</tbody>
+      </table></div></section>`;
+  }).join('') : `<div class="empty">${rows.length ? 'No products match.' : 'Loading products…'}</div>`;
+  rows.forEach(r => r.flash = false);
+  updateBar();
+}
+function refreshRow(r) {
+  const tr = document.querySelector(`tr[data-id="${CSS.escape(String(r.id))}"]`);
+  if (tr) tr.outerHTML = rowHtml(r);
+}
+
+/* ---------- inline stock + price update ---------- */
+function setEdit(r, k, v) {
+  if (v === null || v === r[k]) { if (r.edit) { delete r.edit[k]; if (!Object.keys(r.edit).length) delete r.edit; } }
+  else (r.edit ||= {})[k] = v;
+}
+function updateRowState(tr, r) {
+  tr.querySelectorAll('[data-f]').forEach(i => i.classList.toggle('dirty', isDirty(r, i.dataset.f)));
+  tr.querySelector('[data-act="save"]').disabled = !r.edit;
+  const m = cur(r, 'mrp'), d = cur(r, 'discount');
+  tr.querySelector('[data-price]').textContent = m === null ? '–' : money(m - (d || 0));
+  updateBar();
+}
+function updateBar() {
+  const n = rows.filter(r => r.edit).length;
+  $('savebar').hidden = !n; $('saveTxt').textContent = `${n} ${n === 1 ? 'product has' : 'products have'} unsaved changes`;
+}
+async function saveRow(r, quiet) {
+  if (!r.edit) return true;
+  const e = r.edit, body = { storeId: storeNum() };
+  const m = cur(r, 'mrp'), d = cur(r, 'discount');
+  if ('stock' in e) { if (e.stock < 0) { toast(r.name + ': stock cannot be below zero.', true); return false; } body.stockDelta = e.stock - (r.stock || 0); }
+  if (m !== null && d !== null && d > m) { toast(r.name + ': discount cannot be more than MRP.', true); return false; }
+  if ('mrp' in e) { if (e.mrp < 0) { toast(r.name + ': MRP cannot be below zero.', true); return false; } body.mrp = e.mrp; }
+  if ('discount' in e) body.discount = e.discount || 0;
+  const tr = document.querySelector(`tr[data-id="${CSS.escape(String(r.id))}"]`);
+  const btn = tr && tr.querySelector('[data-act="save"]'); if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+  try {
+    const res = await api(`/api/inventory-service/item/${encodeURIComponent(r.id)}`, { method: 'PUT', body: JSON.stringify(body) });
+    const it = findItem(res);
+    r.stock = it && num(it.stock) !== null ? num(it.stock) : ('stockDelta' in body ? (r.stock || 0) + body.stockDelta : r.stock);
+    r.mrp = it && num(it.mrp) !== null ? num(it.mrp) : (body.mrp ?? r.mrp);
+    r.discount = it && num(it.discount) !== null ? num(it.discount) : (body.discount ?? r.discount);
+    delete r.edit; r.flash = true;
+    if (!quiet) toast(`Saved. ${r.name}${r.vname ? ' ' + r.vname : ''}: stock ${r.stock ?? '–'}, price ${money(r.mrp === null ? null : r.mrp - (r.discount || 0))}`);
+    if (sel === r) { fill(r); loadLog(r); }
+    if (!quiet) renderAll();
+    return true;
+  } catch (err) {
+    toast(err.status === 403 ? 'This token is not allowed to update stock or price. Ask the admin to add inventory access.' : r.name + ': not saved. ' + err.message, true);
+    if (btn) { btn.disabled = false; btn.textContent = 'Save'; }
+    return false;
+  }
+}
+async function saveAll() {
+  const list = rows.filter(r => r.edit); if (!list.length) return;
+  $('saveAll').disabled = true; let ok = 0;
+  for (const r of list) { $('saveAll').textContent = `Saving ${ok + 1}/${list.length}…`; if (await saveRow(r, true)) ok++; }
+  $('saveAll').disabled = false; $('saveAll').textContent = 'Save all';
+  renderAll();
+  toast(ok === list.length ? `Saved ${ok} ${ok === 1 ? 'product' : 'products'}.` : `Saved ${ok} of ${list.length}. Check the rows still marked.`, ok !== list.length);
+}
+const rowOf = el => rows.find(x => String(x.id) === el.closest('tr').dataset.id);
+$('groups').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const r = rowOf(b); if (!r) return;
+  const act = b.dataset.act;
+  if (act === 'open') return open(r);
+  if (act === 'plus' || act === 'minus') {
+    setEdit(r, 'stock', Math.max(0, (cur(r, 'stock') ?? 0) + (act === 'plus' ? 1 : -1)));
+    const tr = b.closest('tr'); tr.querySelector('[data-f="stock"]').value = cur(r, 'stock') ?? ''; updateRowState(tr, r);
+  }
+  if (act === 'save') saveRow(r);
+});
+$('groups').addEventListener('input', e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const r = rowOf(e.target); setEdit(r, f, num(e.target.value)); updateRowState(e.target.closest('tr'), r);
+});
+$('groups').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.f) saveRow(rowOf(e.target)); });
+$('saveAll').onclick = saveAll;
+$('undoAll').onclick = () => { rows.forEach(r => delete r.edit); renderGroups(); };
+window.addEventListener('beforeunload', e => { if (rows.some(r => r.edit)) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- detail panel (price, status, location, history) ---------- */
+async function open(r) {
+  sel = r; renderGroups();
+  $('panel').hidden = false;
+  $('pName').textContent = r.name; $('pSku').textContent = catName(r.catId) + (r.sku ? ' · SKU ' + r.sku : '');
+  fill(r); $('log').innerHTML = '<span class="sku">Loading…</span>';
+  try {
+    const res = await api(`/api/inventory-service/item?storeId=${storeId()}&productId=${encodeURIComponent(r.id)}`);
+    $('raw').textContent = JSON.stringify(res, null, 2);
+    const it = Array.isArray(res.data) ? res.data[0] : findItem(res);
+    if (it) {
+      Object.assign(r, { stock: num(it.stock) ?? r.stock, mrp: num(it.mrp) ?? r.mrp, discount: num(it.discount) ?? r.discount, unlimited: !!(it.unlimitedStock ?? r.unlimited), status: it.status || r.status, location: it.location || {} });
+      if (sel === r) fill(r);
+      refreshRow(r);
+    }
+  } catch (e) { $('raw').textContent = JSON.stringify(e.body || e.message, null, 2); }
+  loadLog(r);
+}
+function fill(r) {
+  $('pStock').textContent = r.unlimited ? 'Unlimited' : (r.stock ?? '–');
+  $('unlimited').checked = r.unlimited; $('status').value = r.status === 'HIDDEN' ? 'HIDDEN' : 'ENABLED';
+  const loc = r.location || {}; $('aisle').value = loc.aisle || ''; $('rack').value = loc.rack || ''; $('pos').value = loc.position || '';
+}
+async function loadLog(r) {
+  try {
+    const res = await api(`/api/inventory-service/inventory-log?storeId=${storeId()}&productId=${encodeURIComponent(r.id)}`);
+    const log = (findArr(res, ['inventoryLog']) || []).slice(0, 8);
+    if (sel !== r) return;
+    $('log').innerHTML = log.length ? log.map(l => `<div><span>${esc(l.date)}<br><span class="sku">${esc(l.reason || '')}</span></span><span style="text-align:right"><span class="${l.stockDelta >= 0 ? 'plus' : 'minus'}">${l.stockDelta >= 0 ? '+' : ''}${esc(l.stockDelta)}</span><br><span class="sku">Stock ${esc(l.stock)}</span></span></div>`).join('') : '<span class="sku">No changes yet.</span>';
+  } catch { $('log').innerHTML = '<span class="sku">Could not load history.</span>'; }
+}
+async function saveDetails() {
+  const r = sel; if (!r) return;
+  const body = { storeId: storeNum() };
+  if ($('unlimited').checked !== r.unlimited) body.unlimitedStock = $('unlimited').checked;
+  if ($('status').value !== r.status) body.status = $('status').value;
+  const loc = { aisle: $('aisle').value.trim(), rack: $('rack').value.trim(), position: $('pos').value.trim() }, old = r.location || {};
+  if (loc.aisle !== (old.aisle || '') || loc.rack !== (old.rack || '') || loc.position !== (old.position || '')) body.location = loc;
+  if (Object.keys(body).length === 1) return toast('Nothing changed.');
+  $('save').disabled = true; $('save').textContent = 'Saving…';
+  try {
+    const res = await api(`/api/inventory-service/item/${encodeURIComponent(r.id)}`, { method: 'PUT', body: JSON.stringify(body) });
+    $('raw').textContent = JSON.stringify(res, null, 2);
+    Object.assign(r, { status: body.status ?? r.status, unlimited: body.unlimitedStock ?? r.unlimited, location: body.location ?? r.location });
+    fill(r); renderAll(); toast('Saved. ' + r.name);
+  } catch (e) {
+    $('raw').textContent = JSON.stringify(e.body || e.message, null, 2);
+    toast(e.status === 403 ? 'This token is not allowed to update this. Ask the admin to add inventory access.' : 'Not saved: ' + e.message, true);
+  } finally { $('save').disabled = false; $('save').textContent = 'Save details'; }
+}
+
+/* ---------- wire up ---------- */
+$('cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; catSel = b.dataset.cat; renderAll(); });
+$('q').addEventListener('input', renderGroups);
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); renderGroups(); }));
+$('reload').onclick = refreshLive;
+$('liveOn').onchange = e => setLive(e.target.checked);
+$('store').onchange = () => { $('panel').hidden = true; sel = null; catSel = 'all'; loadAll(); };
+$('cancel').onclick = () => { $('panel').hidden = true; sel = null; renderGroups(); };
+$('save').onclick = saveDetails;
+document.addEventListener('visibilitychange', () => { if (!document.hidden && $('liveOn').checked) refreshLive(); });
+
+async function start(c) {
+  cfg = { organizationId: c.organizationId, stores: c.stores };
+  $('store').innerHTML = cfg.stores.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+  await loadAll();
+  if (rows.length) setLive($('liveOn').checked);
+}
+
+DIRECT = { token: CONFIG.token, org: CONFIG.organizationId, stores: CONFIG.stores };
+$('store').hidden = CONFIG.stores.length < 2;
+start({ organizationId: CONFIG.organizationId, stores: CONFIG.stores });
+</script>
+</body>
+</html>
